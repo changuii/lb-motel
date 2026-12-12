@@ -1,59 +1,22 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body{
-  width: 100%;
-  height: 100%;
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --color-ivory: #faf7f2;
+  --color-sand: #f1eae0;
+  --color-ink: #2b2420;
+  --color-muted: #7a6e64;
+  --color-brass: #a67c52;
+  --color-gold: #c9a06a;
+  --color-night: #1e1a17;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html{
-  height: 100%;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+html {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
 }

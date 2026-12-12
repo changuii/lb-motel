@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lb-motel.vercel.app/sitemap.xml

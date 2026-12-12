@@ -1,50 +1,22 @@
-# React + TypeScript + Vite
+# LB 모텔 웹사이트
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+경북 구미시 선산읍 LB 모텔(엘비모텔) 소개 사이트. https://lb-motel.vercel.app
 
-Currently, two official plugins are available:
+## 스택
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+React 19 · React Router · Vite · Tailwind CSS 4 · Motion(스크롤 애니메이션) · Lenis(부드러운 스크롤)
 
-## Expanding the ESLint configuration
+## 실행
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev      # 개발 서버
+npm run build    # 타입 체크 + 빌드 + 라우트별 정적 HTML(prerender) + sitemap.xml 생성
+npm run preview  # 빌드 결과 확인 (preview 서버는 /rooms/ 처럼 끝에 / 를 붙여야 해당 HTML을 줌)
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## 구조
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+- `src/data/site.ts` — 연락처, 페이지별 SEO 제목/설명, 객실·서비스 목록. 내용 수정은 여기서.
+- `src/entry-server.tsx` + `scripts/prerender.js` — 빌드 시 각 라우트를 HTML로 미리 렌더링해 검색엔진이 JS 없이 본문과 메타를 읽게 함.
+- `index.html` — 공통 메타, Open Graph, 구조화 데이터(JSON-LD).
