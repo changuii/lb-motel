@@ -1,15 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpClientId=ljgo62usxb"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LB 모텔 | 구미 선산 숙소 · 엘비모텔</title>
+    <meta name="description" content="경북 구미시 선산읍 LB 모텔(엘비모텔). 헤밍웨이 매트리스, 넷플릭스, 스파·안마의자 객실, 세탁기·건조기, 30대 이상 주차. 선산터미널 도보 5분." />
+    <meta name="keywords" content="LB모텔, 엘비모텔, 구미 모텔, 선산 모텔, 선산 숙소, 구미 숙소, 선산읍 숙박" />
+    <link rel="canonical" href="https://lb-motel.vercel.app/" />
     <meta name="naver-site-verification" content="a03be85dd27c3117dd16cbbd1516c6d3695319db" />
-    <title>LB MOTEL</title>
+    <meta name="theme-color" content="#1E1A17" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LB 모텔" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="LB 모텔 | 구미 선산 숙소 · 엘비모텔" />
+    <meta property="og:description" content="경북 구미시 선산읍 LB 모텔(엘비모텔). 헤밍웨이 매트리스, 넷플릭스, 스파·안마의자 객실, 세탁기·건조기, 30대 이상 주차. 선산터미널 도보 5분." />
+    <meta property="og:url" content="https://lb-motel.vercel.app/" />
+    <meta property="og:image" content="https://lb-motel.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LB 모텔 | 구미 선산 숙소 · 엘비모텔" />
+    <meta name="twitter:description" content="경북 구미시 선산읍 LB 모텔(엘비모텔). 헤밍웨이 매트리스, 넷플릭스, 스파·안마의자 객실, 세탁기·건조기, 30대 이상 주차. 선산터미널 도보 5분." />
+    <meta name="twitter:image" content="https://lb-motel.vercel.app/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Motel",
+        "name": "LB 모텔",
+        "alternateName": ["엘비모텔", "LB Motel"],
+        "url": "https://lb-motel.vercel.app/",
+        "image": "https://lb-motel.vercel.app/og-image.jpg",
+        "logo": "https://lb-motel.vercel.app/icon-512.png",
+        "telephone": "+82-10-8508-3693",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "선산읍 남문로 29-5",
+          "addressLocality": "구미시",
+          "addressRegion": "경상북도",
+          "addressCountry": "KR"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 36.24051, "longitude": 128.301045 },
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "주차장 (30대 이상)", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "넷플릭스", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "세탁기·건조기", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "스파 객실", "value": true }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   </head>
   <body>
-    <div id="root" class="w-full h-full"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
