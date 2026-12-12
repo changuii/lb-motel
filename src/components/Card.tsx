@@ -1,27 +1,26 @@
-import React from "react";
+import type { Service } from '../data/site.ts'
 
+export type CardProps = Service
 
-export interface CardProps {
-    title: string;
-    descriptions: string[];
-    image: string;
-}
+const Card = ({ title, descriptions, image, contain }: CardProps) => (
+  <article className="group h-full overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(43,36,32,0.06),0_12px_40px_-12px_rgba(43,36,32,0.18)]">
+    <div className={`aspect-[4/3] overflow-hidden ${contain ? 'bg-night' : 'bg-sand'}`}>
+      <img
+        src={image}
+        alt={title}
+        loading="lazy"
+        className={`size-full transition duration-700 ease-out-expo group-hover:scale-105 ${contain ? 'object-contain p-6' : 'object-cover'}`}
+      />
+    </div>
+    <div className="p-6 lg:p-7">
+      <h3 className="text-xl font-bold">{title}</h3>
+      {descriptions.map((description) => (
+        <p key={description} className="mt-2 leading-relaxed text-muted">
+          {description}
+        </p>
+      ))}
+    </div>
+  </article>
+)
 
-const Card : React.FC<CardProps> = ({ title, descriptions, image}) => {
-    return (
-        <div
-            className='box justify-start items-center flex flex-col w-full rounded-2xl shadow-2xl transition-all duration-1000'>
-            <div className='text-xl lg:text-2xl mt-5 lg:mt-10 font-bold'>{title}</div>
-            {
-                descriptions.map((description: string) => (
-                    <div className='ml-2 mr-2 w-60 text-xs text-center break-words lg:w-auto lg:text-base text-slate-500'>{description}</div>
-                ))
-            }
-            <div className='m-5 lg:m-10 shadow-2xl rounded-2xl'>
-                <img src={image} className='rounded-2xl shadow-2xl'></img>
-            </div>
-        </div>
-    )
-}
-
-export default Card;
+export default Card
